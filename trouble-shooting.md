@@ -4,7 +4,7 @@
 
 ### Check if the problem is in completion-nvim or it's lsp specific.
 
-- Issues in lsp is out of the scope in this plugins, you should go to ![nvim-lsp](https://github.com/neovim/nvim-lsp) or ![neovim](https://github.com/neovim/neovim) to look for help.
+- Issues in lsp is out of the scope in this plugins, you should go to [nvim-lsp](https://github.com/neovim/nvim-lsp) or [neovim](https://github.com/neovim/neovim) to look for help.
 
 - Check if the issues can be reproduce with completion-nvim is not set up. For example, comment out the line 
 
