@@ -9,9 +9,9 @@ see if it's been mapped, if you're not familiar with `<c-e>` in complete mode, s
 `<c-p>` in `ins-complete` as the second source and `<c-n>` in `ins-complete` as the third source.
 ```.vim
 let g:completion_chain_complete_list = [
-    \{'ins_complete': v:false, 'complete_items': ['lsp', 'snippet']},
-    \{'ins_complete': v:true,  'mode': '<c-p>'},
-    \{'ins_complete': v:true,  'mode': '<c-n>'}
+    \{'complete_items': ['lsp', 'snippet']},
+    \{'mode': '<c-p>'},
+    \{'mode': '<c-n>'}
 \]
 ```
 ### Switching between completion list
@@ -30,15 +30,15 @@ let g:completion_auto_change_source = 1
 choose to put them in the same source or separate them. For example, if you want to separate
 lsp and snippet into two different source, do it like this
 ```.vim
-" make sure to specify none-ins_complete sources with 'ins_complete': v:false
+" non ins-complete method should be specified in 'mode'
 let g:completion_chain_complete_list = [
-    \{'ins_complete': v:false, 'complete_items': ['lsp']},
-    \{'ins_complete': v:false, 'complete_items': ['snippet']},
-    \{'ins_complete': v:true,  'mode': '<c-p>'},
-    \{'ins_complete': v:true,  'mode': '<c-n>'}
+    \{'complete_items': ['lsp']},
+    \{'complete_items': ['snippet']},
+    \{'mode': '<c-p>'},
+    \{'mode': '<c-n>'}
 \]
 ```
-- You can also use `ins-complete` sources, possible option to the actual key in vim are listed below.
+- You can also use `ins-complete` sources, possible 'mode' to the actual key in vim are listed below.
 ```
 "c-n" : i_CTRL-N
 "c-p" : i_CTRL-P
@@ -60,18 +60,45 @@ let g:completion_chain_complete_list = [
 ```.vim
 let g:completion_chain_complete_list = {
     \ 'vim': [
-        \{'ins_complete': v:true,  'mode': '<c-p>'},
-        \{'ins_complete': v:true,  'mode': '<c-n>'}
+    \    {'mode': '<c-p>'},
+    \    {'mode': '<c-n>'}
     \],
     \ 'lua': [
-        \{'ins_complete': v:true,  'mode': '<c-p>'},
-        \{'ins_complete': v:true,  'mode': '<c-n>'}
+    \    {'mode': '<c-p>'},
+    \    {'mode': '<c-n>'}
     \],
     \ 'default': [
-        \{'ins_complete': v:false, 'complete_items': ['lsp', 'snippet']},
-        \{'ins_complete': v:true,  'mode': '<c-p>'},
-        \{'ins_complete': v:true,  'mode': '<c-n>'}
+    \    {'complete_items': ['lsp', 'snippet']},
+    \    {'mode': '<c-p>'},
+    \    {'mode': '<c-n>'}
     \]
 \}
 ```
 
+- You can take a step further to specified different "scope" of different filetype. "scope"
+is literally syntax in your file. Say that you want different completion list in comment and
+function call, string and etc, you can have it done easily. Here is an example.
+```.vim
+ let g:completion_chain_complete_list = {
+    \ 'lua': [
+    \    'string': [
+    \        {'mode': '<c-p>'},
+    \        {'mode': '<c-n>'}],
+    \    'func' : [
+    \        {'complete_items': ['lsp']}],
+    \    'default': [
+    \       {'complete_items': ['lsp', 'snippet']},
+    \       {'mode': '<c-p>'},
+    \       {'mode': '<c-n>'}],
+    \],
+    \ 'default' : {
+    \   'default': [
+    \       {'complete_items': ['lsp', 'snippet']},
+    \       {'mode': '<c-p>'},
+    \       {'mode': '<c-n>'}],
+    \   'comment': []
+    \   }
+    \}
+```
+- Every syntax highlighter have different syntax name defined(most of them are similar though). You can check your 
+syntax name under your cursor by `:echo synIDattr(synID(line('.'), col('.'), 1), "name")`. You only need to specified a part of the result in the scope since it use regex pattern to match it ( For example: if the result is `luaComment` you only need to specified `comment`, case doesn't matter).
