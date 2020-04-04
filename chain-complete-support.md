@@ -1,6 +1,6 @@
 ## Setup Chain Completion
 
-completion-nvim has chain completion support, this is greatly inspired by ![vim-mucomplete](https://github.com/lifepillar/vim-mucomplete)(thanks ![vigoux](https://github.com/vigoux) for this feature suggestion). In short, you can divide completion sources in group and having `ins-completion` method as backup completion. 
+completion-nvim has chain completion support, this is greatly inspired by [vim-mucomplete](https://github.com/lifepillar/vim-mucomplete)(thanks [vigoux](https://github.com/vigoux) for this feature suggestion). In short, you can divide completion sources in group and having `ins-completion` method as backup completion. 
 
 **NOTE**: If you're using chain completion support, you should check if `<c-e>` has been mapped to other word in insert mode since this plugin use `<c-e>` to stop completion when switching between sources, use `imap <c-e>` to
 see if it's been mapped, if you're not familiar with `<c-e>` in complete mode, see `help complete_CTRL-E`.
