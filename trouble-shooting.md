@@ -2,6 +2,10 @@
 
 - This project is relatively new and some issues may occurred. Please follow the steps below if you have any problem.
 
+### Setting up with no package manager.
+
+- See [issue](https://github.com/haorenW1025/completion-nvim/issues/38) for possible solution. Feel free to open up new issues if it doesn't work.
+
 ### Check if the problem is in completion-nvim or it's lsp specific.
 
 - Issues in lsp is out of the scope in this plugins, you should go to [nvim-lsp](https://github.com/neovim/nvim-lsp) or [neovim](https://github.com/neovim/neovim) to look for help.
