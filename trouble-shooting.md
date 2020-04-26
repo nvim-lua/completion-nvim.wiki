@@ -2,6 +2,8 @@
 
 - This project is relatively new and some issues may occurred. Please follow the steps below if you have any problem.
 
+- First of all, use the command `:checkhealth` to see if your configuration is correct.
+
 ### Setting up with no package manager.
 
 - See [issue](https://github.com/haorenW1025/completion-nvim/issues/38) for possible solution. Feel free to open up new issues if it doesn't work.
