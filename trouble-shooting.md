@@ -14,7 +14,7 @@
 
 - Issues in lsp is out of the scope in this plugins, you should go to [nvim-lsp](https://github.com/neovim/nvim-lsp) or [neovim](https://github.com/neovim/neovim) to look for help.
 
-- Check if the issues can be reproduce with completion-nvim is not set up. For example, comment out the line 
+- Check if the issues can be reproduce with completion-nvim is not set up. For example, don't use the `on_attach` function and comment out the line 
 
 `Plug 'haorenW1025/completion-nvim'`.
 
