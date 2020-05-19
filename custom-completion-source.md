@@ -88,6 +88,7 @@ let g:completion_chain_complete_list = {
             \ 'tex' : [
             \     {'complete_items': ['vimtex', 'lsp']}, 
             \   ],
+            \ }
 ```
 - Or you want vimtex as a backup completion source to texlab, set it up by
 ```vim
