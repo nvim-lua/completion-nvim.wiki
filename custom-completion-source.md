@@ -55,3 +55,48 @@ let g:completion_chain_complete_list = [
 - Enjoy your new completion source!
 
 ![](https://user-images.githubusercontent.com/35623968/77817348-2fdcdc00-7105-11ea-94b6-fe0736c0dbc9.png)
+
+## Create completion source with omni-func
+completion-nvim can integrate with any plugins with omni-func implemented. Here's a guide using `vimtex` as an example.
+
+- Create a lua file in your `&rtp` path(for example: `~/.config/nvim/lua`). This time we call it `vimtex.lua`.
+- Put this code in `vimtex.lua`
+```lua
+local M = {}
+
+function M.getCompletionItems(prefix)
+  -- define your total completion items
+  local items = vim.api.nvim_call_function('vimtex#complete#omnifunc',{0, prefix})
+  return items
+end
+
+M.complete_item = {
+  item = M.getCompletionItems
+}
+
+return M
+```
+
+- Just like the previous example, register this completion source by
+```vim
+lua require'source'.addCompleteItems('vimtex', require'vimtex'.complete_item)
+```
+- Let's say we want to use `vimtex` along with `texlab`(the LSP for latex). We need to setup the `completion_chain_complete_list`.
+
+```vim
+let g:completion_chain_complete_list = {
+            \ 'tex' : [
+            \     {'complete_items': ['vimtex', 'lsp']}, 
+            \   ],
+```
+- Or you want vimtex as a backup completion source to texlab, set it up by
+```vim
+let g:completion_chain_complete_list = {
+            \ 'tex' : [
+            \     {'complete_items': ['lsp']},
+            \     {'complete_items': ['vimtex']}, 
+            \   ],
+```
+* Use `<cmd>lua require'source'.nextCompletion()<CR>` and `<cmd>lua require'source'.prevCompletion()<CR>` to jump between complete sources or `let g:completion_auto_change_source = 1` to automatically switch to different source.
+
+You can now use `vimtex` together with `texlab`! 
