@@ -4,7 +4,7 @@
 
 - First of all, use the command `:checkhealth` to see if your configuration is correct.
 
-- Consider update your neovim to the newest nightly release or recompile neovim from source.
+- Consider update your neovim to the newest nightly release or recompile neovim from source. If your're using `brew`, try `brew update neovim --fetch-head`
 
 ### Setting up with no package manager.
 
