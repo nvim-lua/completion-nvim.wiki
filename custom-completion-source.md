@@ -79,7 +79,7 @@ return M
 
 - Just like the previous example, register this completion source by
 ```vim
-lua require'source'.addCompleteItems('vimtex', require'vimtex'.complete_item)
+lua require'completion'.addCompletionSource('vimtex', require'vimtex'.complete_item)
 ```
 - Let's say we want to use `vimtex` along with `texlab`(the LSP for latex). We need to setup the `completion_chain_complete_list`.
 
