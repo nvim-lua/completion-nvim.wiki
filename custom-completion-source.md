@@ -43,7 +43,7 @@ return M
 " addCompleteItems is defined in source.lua,
 " the first argument refer to the chain completion list's index,
 " the second argument is the function that get your complete items
-lua require'source'.addCompleteItems('month', require'month'.complete_item)
+lua require'completion'.addCompletionSource('month', require'month'.complete_item)
 ```
 - You have successfully create your own completion source! Just put it in your chain completion list and you can use it. For example put this in your `init.vim`:
 ```.vim
