@@ -14,8 +14,8 @@ let g:completion_chain_complete_list = [
 ### Switching between completion list
 - You can switch to next or previous completion source with some mapping, for example
 ```.vim
-imap <c-j> <cmd>lua require'source'.prevCompletion()<CR> "use <c-j> to switch to previous completion
-imap <c-k> <cmd>lua require'source'.nextCompletion()<CR> "use <c-k> to switch to next completion
+imap <c-j> <Plug>(completion_next_source) "use <c-j> to switch to previous completion
+imap <c-k> <Plug>(completion_prev_source) "use <c-k> to switch to next completion
 ```
 - Or if you want to change sources whenever this completion source has no complete item, you can turn on auto changing sources by
 ```.vim
