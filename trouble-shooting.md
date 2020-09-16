@@ -26,7 +26,7 @@
 ```.vim
 call plug#begin('~/.vim/plugged') 
     Plug 'neovim/nvim-lsp'
-    Plug 'haorenW1025/completion-nvim'
+    Plug 'nvim-lua/completion-nvim'
 call plug#end()
 lua require'nvim_lsp'.sumneko_lua.setup{on_attach=require'completion'.on_attach}
 au Filetype lua setl omnifunc=v:lua.vim.lsp.omnifunc
